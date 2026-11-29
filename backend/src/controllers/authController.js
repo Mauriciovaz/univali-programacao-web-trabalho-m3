@@ -1,6 +1,9 @@
-function login(req, res, next){
+import * as service from '../services/authService.js'
+
+async function login(req, res, next){
     try {
-        // TODO
+        const login = await service.login(req.body.email, req.body.senha);
+        res.status(200).json(login);
     } catch(err) {
         next(err);
     }

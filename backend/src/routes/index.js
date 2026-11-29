@@ -1,6 +1,6 @@
 import { Router } from "express";
-import * as auth from "../controllers/authController";
-import * as venda from "../controllers/vendaController";
+import * as auth from "../controllers/authController.js";
+import * as venda from "../controllers/vendaController.js";
 
 const router = Router();
 
