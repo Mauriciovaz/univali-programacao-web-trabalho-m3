@@ -17,12 +17,6 @@ const fnEntrar = () => {
         <section class="login__card">
             <header class="login__header">
                 <div class="login__logo" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M3 3h2l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6" />
-                        <circle cx="9" cy="20" r="1" />
-                        <circle cx="18" cy="20" r="1" />
-                    </svg>
                 </div>
                 <h1 class="login__title">Acesso às Vendas</h1>
                 <p class="login__subtitle">Entre com seu e-mail e senha para continuar</p>
@@ -48,15 +42,14 @@ const fnEntrar = () => {
 </template>
 
 <style scoped lang="scss">
-$primaria: #2563eb;
-$primaria-escura: #1d4ed8;
-$texto: #1f2937;
-$texto-suave: #6b7280;
-$borda: #d1d5db;
-$raio: 10px;
+$primary: #2563eb;
+$primary100: #1d4ed8;
+$text: #1f2937;
+$text100: #6b7280;
+$border: #d1d5db;
+$radius: 10px;
 
 .login {
-    grid-column: 1 / -1;
     width: 100%;
     min-height: 100vh;
     display: flex;
@@ -86,7 +79,7 @@ $raio: 10px;
         display: grid;
         place-items: center;
         border-radius: 14px;
-        background: $primaria;
+        background: $primary;
         color: #fff;
 
         svg {
@@ -99,13 +92,13 @@ $raio: 10px;
         margin: 0;
         font-size: 1.5rem;
         font-weight: 700;
-        color: $texto;
+        color: $text;
     }
 
     &__subtitle {
         margin: 0.4rem 0 0;
         font-size: 0.9rem;
-        color: $texto-suave;
+        color: $text100;
     }
 
     &__form {
@@ -118,8 +111,8 @@ $raio: 10px;
         width: 100%;
         padding: 0.85rem;
         border: none;
-        border-radius: $raio;
-        background: $primaria;
+        border-radius: $radius;
+        background: $primary;
         color: #fff;
         font-size: 1rem;
         font-weight: 600;
@@ -127,7 +120,7 @@ $raio: 10px;
         transition: background 0.2s, transform 0.1s;
 
         &:hover {
-            background: $primaria-escura;
+            background: $primary100;
         }
 
         &:active {
@@ -144,16 +137,16 @@ $raio: 10px;
     label {
         font-size: 0.875rem;
         font-weight: 600;
-        color: $texto;
+        color: $text;
     }
 
     input {
         width: 100%;
         padding: 0.75rem 0.9rem;
-        border: 1px solid $borda;
-        border-radius: $raio;
+        border: 1px solid $border;
+        border-radius: $radius;
         font-size: 0.95rem;
-        color: $texto;
+        color: $text;
         background: #f9fafb;
         transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 
@@ -163,7 +156,7 @@ $raio: 10px;
 
         &:focus {
             outline: none;
-            border-color: $primaria;
+            border-color: $primary;
             background: #fff;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
