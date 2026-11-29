@@ -1,18 +1,16 @@
 import { Router } from "express";
+import * as auth from "../controllers/authController";
+import * as venda from "../controllers/vendaController";
 
 const router = Router();
 
+// Auth
+router.post('/auth/login', auth.login);
+router.post('/auth/logout', auth.logout);
 
-router.post('/auth/login', () => {
-    // TODO
-});
 
-router.get('/vendas', () => {
-    // TODO
-});
-
-router.post('/vendas/:id', () => {
-    // TODO
-});
+// Vendas
+router.get('/vendas', venda.listar);
+router.post('/vendas/:id', venda.buscaPorId);
 
 export default router;
