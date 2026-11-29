@@ -1,12 +1,172 @@
 <script setup>
+import { ref } from 'vue';
 
+
+const emailRef = ref();
+const senhaRef = ref();
+
+const fnEntrar = () => {
+    console.log(emailRef.value.value);
+    console.log(senhaRef.value.value);
+
+};
 </script>
 
 <template>
-    <main>
+    <main class="login">
+        <section class="login__card">
+            <header class="login__header">
+                <div class="login__logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 3h2l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6" />
+                        <circle cx="9" cy="20" r="1" />
+                        <circle cx="18" cy="20" r="1" />
+                    </svg>
+                </div>
+                <h1 class="login__title">Acesso às Vendas</h1>
+                <p class="login__subtitle">Entre com seu e-mail e senha para continuar</p>
+            </header>
 
+            <form class="login__form" @submit.prevent>
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input id="email" type="email" autocomplete="email"
+                        placeholder="seuemail@exemplo.com" ref="emailRef"/>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input id="senha" type="password" autocomplete="current-password"
+                        placeholder="••••••••" ref="senhaRef"/>
+                </div>
+
+                <button type="submit" class="login__botao" @click="() => fnEntrar()">Entrar</button>
+            </form>
+        </section>
     </main>
 </template>
 
+<style scoped lang="scss">
+$primaria: #2563eb;
+$primaria-escura: #1d4ed8;
+$texto: #1f2937;
+$texto-suave: #6b7280;
+$borda: #d1d5db;
+$raio: 10px;
 
-<style scoped lang="scss"></style>
+.login {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0e7ff 100%);
+
+    &__card {
+        width: 100%;
+        max-width: 400px;
+        padding: 2.5rem 2rem;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px -12px rgba(30, 64, 175, 0.25);
+    }
+
+    &__header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    &__logo {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 1rem;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: $primaria;
+        color: #fff;
+
+        svg {
+            width: 28px;
+            height: 28px;
+        }
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $texto;
+    }
+
+    &__subtitle {
+        margin: 0.4rem 0 0;
+        font-size: 0.9rem;
+        color: $texto-suave;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    &__botao {
+        width: 100%;
+        padding: 0.85rem;
+        border: none;
+        border-radius: $raio;
+        background: $primaria;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+
+        &:hover {
+            background: $primaria-escura;
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $texto;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid $borda;
+        border-radius: $raio;
+        font-size: 0.95rem;
+        color: $texto;
+        background: #f9fafb;
+        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+
+        &::placeholder {
+            color: #9ca3af;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $primaria;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+    }
+}
+</style>
