@@ -12,3 +12,26 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
+
+model Usuario {
+  id            Int       @id @default(autoincrement())
+  nome          String    @db.VarChar(60)
+  email         String    @unique @db.VarChar(60)
+  senhaHash     String    @map("senha_hash") @db.VarChar(255)
+  papel         String    @db.VarChar(25)
+  vendas        Venda[]
+
+  @@map("usuarios")
+}
+
+model Venda {
+  id            Int       @id @default(autoincrement())
+  cliente       String    @db.VarChar(60)
+  valor         Decimal   @db.Decimal(10, 2)
+  data          DateTime  
+  vendedorId    Int       @map("vendedor_id")       
+  vendedor      Usuario   @relation(fields: [vendedorId], references: [id])
+
+  @@map("vendas")
+}
+
