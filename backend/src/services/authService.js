@@ -29,7 +29,8 @@ async function login(email, senha) {
 
     const token = jwt.sign(
         {
-            papel: usuario.papel
+            papel: usuario.papel,
+            id: usuario.id
         },
         process.env.JWT_SECRET,
         {
@@ -44,7 +45,6 @@ async function login(email, senha) {
             id: usuario.id,
             nome: usuario.nome,
             email: usuario.email,
-            papel: usuario.papel
         },
         token
     };
