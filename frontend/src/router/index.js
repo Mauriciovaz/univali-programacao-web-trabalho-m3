@@ -4,6 +4,9 @@ import LoginView from '@/views/LoginView.vue';
 import VendasView from '@/views/VendasView.vue';
 import { user } from '@/services/auth/index.js';
 import VendaIdView from '@/views/VendaIdView.vue';
+import { Notify } from 'notiflix';
+import { useRouter } from 'vue-router';
+
 
 const routes = [
   {
@@ -49,7 +52,9 @@ router.beforeEach((to, from, next) => {
   }
 
   if (to.meta.roles && !to.meta.roles.includes(userRole)) {
-    return { name: 'home' };
+    Notify.failure('Acesso negado');
+    useRouter().push('/');
+    return;
   }
 });
 

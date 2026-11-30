@@ -28,9 +28,6 @@ onMounted(async () => {
         if (axios.isAxiosError(err) && err.response?.data.erro) {
             if (err.response?.status === 403) {
                 Notify.failure(err.response?.data.erro ?? 'Acesso negado');
-                setTimeout(() => {
-                    window.location.href = '/';
-                }, 2000);
             } else {
                 Notify.failure(err.response?.data.erro ?? 'Não foi possível listar os detalhes da venda');
             }
