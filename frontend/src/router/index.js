@@ -28,7 +28,7 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  const LS = localStorage.getItem('@vendas-token');
+  const LS = localStorage.getItem('@vendas');
   const isAuthenticated = LS ? !!JSON.parse(LS).token : false;
 
   if (to.meta.requiresAuth && !isAuthenticated) {

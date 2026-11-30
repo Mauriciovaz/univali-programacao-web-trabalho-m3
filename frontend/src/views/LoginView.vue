@@ -1,15 +1,37 @@
 <script setup>
 import { ref } from 'vue';
+import { Notify } from 'notiflix/build/notiflix-notify-aio';
+import { api } from '@/services/api';
+import { useRouter } from 'vue-router';
+import axios from 'axios';
 
+const router = useRouter();
 
 const emailRef = ref();
 const senhaRef = ref();
 
-const fnEntrar = () => {
-    console.log(emailRef.value.value);
-    console.log(senhaRef.value.value);
+async function fnEntrar() {
+    try {
+        if (!emailRef.value.value || !senhaRef.value.value) {
+            Notify.failure('Preencha todos os campos');
+        } else {
+            const { data, status } = await api.post('auth/login', {
+                email: emailRef.value.value,
+                senha: senhaRef.value.value
+            });
 
-};
+            if(status === 200){
+                localStorage.setItem('@vendas', JSON.stringify(data));
+                router.push('/vendas');
+                Notify.success('Login realizado com sucesso');
+            }
+        }
+    } catch (err) {
+        if (axios.isAxiosError(err) && err.response?.data.erro) {
+            Notify.failure(err.response?.data.erro ?? 'Não foi possível realizar login');
+        }
+    }
+}
 </script>
 
 <template>
@@ -17,6 +39,12 @@ const fnEntrar = () => {
         <section class="login__card">
             <header class="login__header">
                 <div class="login__logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 3h2l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6" />
+                        <circle cx="9" cy="20" r="1" />
+                        <circle cx="18" cy="20" r="1" />
+                    </svg>
                 </div>
                 <h1 class="login__title">Acesso às Vendas</h1>
                 <p class="login__subtitle">Entre com seu e-mail e senha para continuar</p>
@@ -25,14 +53,14 @@ const fnEntrar = () => {
             <form class="login__form" @submit.prevent>
                 <div class="campo">
                     <label for="email">E-mail</label>
-                    <input id="email" type="email" autocomplete="email"
-                        placeholder="seuemail@exemplo.com" ref="emailRef"/>
+                    <input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com"
+                        ref="emailRef" />
                 </div>
 
                 <div class="campo">
                     <label for="senha">Senha</label>
-                    <input id="senha" type="password" autocomplete="current-password"
-                        placeholder="••••••••" ref="senhaRef"/>
+                    <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••"
+                        ref="senhaRef" />
                 </div>
 
                 <button type="submit" class="login__botao" @click="() => fnEntrar()">Entrar</button>
