@@ -18,7 +18,7 @@ const api = axios.create({
 api.interceptors.request.use(
     (config) => {
         const LS = localStorage.getItem('@vendas');
-        const token = LS ? JSON.parse(LS).token : undefined;
+        const token = LS ? JSON.parse(LS).token : null;
 
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
@@ -36,7 +36,7 @@ api.interceptors.response.use(
 
         if (error.response?.status === 401 && !!token) {
             localStorage.removeItem('@vendas');
-            router.push('/login');
+            window.location.href = '/login';
             Notify.failure('Sessão expirada');
         }
         return Promise.reject(error);

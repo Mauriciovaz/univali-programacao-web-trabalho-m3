@@ -2,12 +2,15 @@ import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '../views/HomeView.vue';
 import LoginView from '@/views/LoginView.vue';
 import VendasView from '@/views/VendasView.vue';
+import { user } from '@/services/auth/index.js';
+import VendaIdView from '@/views/VendaIdView.vue';
 
 const routes = [
   {
     path: '/',
     name: 'home',
     component: HomeView,
+    redirect: { name: 'vendas' }
   },
   {
     path: '/login',
@@ -18,7 +21,13 @@ const routes = [
     path: '/vendas',
     name: 'vendas',
     component: VendasView,
-    meta: { requiresAuth: true }
+    meta: { requiresAuth: true, roles: ['admin', 'vendedor'] }
+  },
+  {
+    path: '/vendas/:id',
+    name: 'venda',
+    component: VendaIdView,
+    meta: { requiresAuth: true, roles: ['admin'] }
   }
 ];
 
@@ -28,8 +37,8 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  const LS = localStorage.getItem('@vendas');
-  const isAuthenticated = LS ? !!JSON.parse(LS).token : false;
+  const isAuthenticated = user && user.token;
+  const userRole = user?.papel;
 
   if (to.meta.requiresAuth && !isAuthenticated) {
     next({ name: 'login' });
@@ -37,6 +46,10 @@ router.beforeEach((to, from, next) => {
     next({ name: 'vendas' });
   } else {
     next();
+  }
+
+  if (to.meta.roles && !to.meta.roles.includes(userRole)) {
+    return { name: 'home' };
   }
 });
 

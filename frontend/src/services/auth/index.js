@@ -8,5 +8,10 @@ const user = !isAuthenticated ? null : {
     papel: jwtDecode(JSON.parse(LS).token).papel
 };
 
-export { user };
+const logout = () => {
+    localStorage.removeItem('@vendas');
+    window.location.href = '/login';
+};
+
+export { user, logout };
 

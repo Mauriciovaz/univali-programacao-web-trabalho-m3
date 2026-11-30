@@ -1,9 +1,13 @@
 <script setup>
-import { user } from '@/services/auth';
+import { user, logout } from '@/services/auth';
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
 import { Notify } from 'notiflix';
 import { api } from '@/services/api';
+import { converterData, converterValor } from '../utils/converter.js';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 const vendas = ref([]);
 
@@ -31,11 +35,11 @@ onMounted(async () => {
         <section class="vendas__container">
             <header class="vendas__header">
                 <div>
-                    <h1 class="vendas__title">Olá {{ user.usuario.nome ?? ''}}</h1>
+                    <h1 class="vendas__title">Olá {{ user.usuario.nome ?? '' }}</h1>
                     <p class="vendas__subtitle">Listagem de vendas registradas</p>
                 </div>
 
-                <button type="button" class="vendas__logout">
+                <button type="button" class="vendas__logout" @click="() => logout()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -54,24 +58,21 @@ onMounted(async () => {
                                 <th>#</th>
                                 <th>Cliente</th>
                                 <th>Data</th>
+                                <th v-if="user.papel === 'admin'">Vendedor</th>
                                 <th class="tabela__valor">Valor</th>
+                                <th v-if="user.papel === 'admin'">Opções</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr v-for="venda in vendas" :key="venda.id">
                                 <td>{{ venda.id ?? '' }}</td>
                                 <td>{{ venda.cliente ?? '' }}</td>
-                                <td>{{ venda.data ?? '' }}</td>
-                                <td class="tabela__valor">{{ venda.valor ?? '' }}</td>
+                                <td>{{ venda.data ? converterData(venda.data) : '' }}</td>
+                                <td v-if="user.papel === 'admin'">{{ venda.vendedor.nome ?? '' }}</td>
+                                <td class="tabela__valor">{{ venda.valor ? converterValor(venda.valor) : '' }}</td>
+                                <td class="tabela__link" v-if="user.papel === 'admin'" @click="() => router.push(`vendas/${venda.id}`)">Detalhes da venda</td>
                             </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Outro Cliente</td>
-                                <td>Vendedor Exemplo</td>
-                                <td>29/11/2026</td>
-                                <td class="tabela__valor">R$ 480,90</td>
-                            </tr>
-                            <tr class="tabela__vazio">
+                            <tr class="tabela__vazio" v-if="vendas.length === 0 || !vendas">
                                 <td colspan="5">Nenhuma venda encontrada</td>
                             </tr>
                         </tbody>
@@ -210,6 +211,12 @@ $radius: 10px;
         text-align: right !important;
         font-variant-numeric: tabular-nums;
         font-weight: 600;
+    }
+
+    &__link {
+        font-weight: 600;
+        color: $primary;
+        cursor: pointer;
     }
 
     &__vazio td {
