@@ -1,12 +1,37 @@
 <script setup>
-    import { user } from '@/services/auth';
+import { user } from '@/services/auth';
+import { onMounted, ref } from 'vue';
+import axios from 'axios';
+import { Notify } from 'notiflix';
+import { api } from '@/services/api';
+
+const vendas = ref([]);
+
+onMounted(async () => {
+    try {
+        if (!user) {
+            Notify.failure('Não foi possível encontrar o usuário');
+        } else {
+            const { data, status } = await api.get('vendas');
+
+            if (status === 200) {
+                vendas.value.push(...data);
+                console.log(vendas);
+            }
+        }
+    } catch (err) {
+        if (axios.isAxiosError(err) && err.response?.data.erro) {
+            Notify.failure(err.response?.data.erro ?? 'Não foi possível listar as vendas');
+        }
+    }
+});
 </script>
 <template>
     <main class="vendas">
         <section class="vendas__container">
             <header class="vendas__header">
                 <div>
-                    <h1 class="vendas__title">Olá {{ user.usuario.nome }}</h1>
+                    <h1 class="vendas__title">Olá {{ user.usuario.nome ?? ''}}</h1>
                     <p class="vendas__subtitle">Listagem de vendas registradas</p>
                 </div>
 
@@ -28,19 +53,16 @@
                             <tr>
                                 <th>#</th>
                                 <th>Cliente</th>
-                                <th>Vendedor</th>
                                 <th>Data</th>
                                 <th class="tabela__valor">Valor</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Linhas de exemplo: substituir por v-for com dados da API -->
-                            <tr>
-                                <td>1</td>
-                                <td>Cliente Exemplo</td>
-                                <td>Vendedor Exemplo</td>
-                                <td>30/11/2026</td>
-                                <td class="tabela__valor">R$ 1.250,00</td>
+                            <tr v-for="venda in vendas" :key="venda.id">
+                                <td>{{ venda.id ?? '' }}</td>
+                                <td>{{ venda.cliente ?? '' }}</td>
+                                <td>{{ venda.data ?? '' }}</td>
+                                <td class="tabela__valor">{{ venda.valor ?? '' }}</td>
                             </tr>
                             <tr>
                                 <td>2</td>
@@ -49,8 +71,6 @@
                                 <td>29/11/2026</td>
                                 <td class="tabela__valor">R$ 480,90</td>
                             </tr>
-
-                            <!-- Estado vazio -->
                             <tr class="tabela__vazio">
                                 <td colspan="5">Nenhuma venda encontrada</td>
                             </tr>

@@ -2,10 +2,10 @@
 import { ref } from 'vue';
 import { Notify } from 'notiflix/build/notiflix-notify-aio';
 import { api } from '@/services/api';
-import { useRouter } from 'vue-router';
+// import { useRouter } from 'vue-router';
 import axios from 'axios';
 
-const router = useRouter();
+// const router = useRouter();
 
 const emailRef = ref();
 const senhaRef = ref();
@@ -22,7 +22,7 @@ async function fnEntrar() {
 
             if(status === 200){
                 localStorage.setItem('@vendas', JSON.stringify(data));
-                router.push('/vendas');
+                 window.location.href = '/vendas';
                 Notify.success('Login realizado com sucesso');
             }
         }

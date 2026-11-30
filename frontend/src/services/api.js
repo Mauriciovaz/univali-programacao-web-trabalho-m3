@@ -18,7 +18,7 @@ const api = axios.create({
 api.interceptors.request.use(
     (config) => {
         const LS = localStorage.getItem('@vendas');
-        const token = LS ? !!JSON.parse(LS).token : undefined;
+        const token = LS ? JSON.parse(LS).token : undefined;
 
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
