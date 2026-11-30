@@ -26,12 +26,9 @@ onMounted(async () => {
         }
     } catch (err) {
         if (axios.isAxiosError(err) && err.response?.data.erro) {
-            if (err.response?.status === 403) {
-                Notify.failure(err.response?.data.erro ?? 'Acesso negado');
-            } else {
-                Notify.failure(err.response?.data.erro ?? 'Não foi possível listar os detalhes da venda');
+            if (err.response?.status !== 401 && err.response?.status !== 403) {
+                Notify.failure(err.response?.data.erro ?? 'Não foi possível carregar os dados');
             }
-
         }
     }
 });

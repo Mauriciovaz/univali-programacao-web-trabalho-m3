@@ -12,23 +12,28 @@ const senhaRef = ref();
 
 async function fnEntrar() {
     try {
+        const regexEmail = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*$/;
         if (!emailRef.value.value || !senhaRef.value.value) {
             Notify.failure('Preencha todos os campos');
+        } else if (regexEmail.test(emailRef.value.value) === false) {
+            Notify.failure('E-mail incorreto');
         } else {
             const { data, status } = await api.post('auth/login', {
                 email: emailRef.value.value,
                 senha: senhaRef.value.value
             });
 
-            if(status === 200){
+            if (status === 200) {
                 localStorage.setItem('@vendas', JSON.stringify(data));
-                 window.location.href = '/vendas';
+                window.location.href = '/vendas';
                 Notify.success('Login realizado com sucesso');
             }
         }
     } catch (err) {
         if (axios.isAxiosError(err) && err.response?.data.erro) {
-            Notify.failure(err.response?.data.erro ?? 'Não foi possível realizar login');
+            if (err.response?.status !== 401 && err.response?.status !== 403) {
+                Notify.failure(err.response?.data.erro ?? 'Não foi possível realizar login');
+            }
         }
     }
 }
@@ -50,7 +55,7 @@ async function fnEntrar() {
                 <p class="login__subtitle">Entre com seu e-mail e senha para continuar</p>
             </header>
 
-            <form class="login__form" @submit.prevent>
+            <form class="login__form" @submit="(e) => { e.preventDefault(); fnEntrar() }">
                 <div class="campo">
                     <label for="email">E-mail</label>
                     <input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com"
@@ -60,7 +65,7 @@ async function fnEntrar() {
                 <div class="campo">
                     <label for="senha">Senha</label>
                     <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••"
-                        ref="senhaRef" />
+                        ref="senhaRef" maxlength="20"/>
                 </div>
 
                 <button type="submit" class="login__botao" @click="() => fnEntrar()">Entrar</button>

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useRouter } from 'vue-router';
 import { Notify } from 'notiflix/build/notiflix-notify-aio';
-
+import { logout } from './auth';
 const router = useRouter();
 
 const URL = 'http://localhost:3333/api/';
@@ -34,10 +34,14 @@ api.interceptors.response.use(
         const LS = localStorage.getItem('@vendas');
         const token = LS ? !!JSON.parse(LS).token : undefined;
 
-        if (error.response?.status === 401 && !!token) {
-            localStorage.removeItem('@vendas');
-            window.location.href = '/login';
-            Notify.failure('Sessão expirada');
+        if (error.response?.status === 401 || error.response?.status === 403 && !!token) {
+            if(error.response?.data.erro){
+                Notify.failure(error.response?.data.erro ?? 'Sessão expirada');
+            }else{
+                Notify.failure('Sessão expirada');
+            }
+            
+            setTimeout(() => logout(), 2000);
         }
         return Promise.reject(error);
     }

@@ -24,7 +24,9 @@ onMounted(async () => {
         }
     } catch (err) {
         if (axios.isAxiosError(err) && err.response?.data.erro) {
-            Notify.failure(err.response?.data.erro ?? 'Não foi possível listar as vendas');
+            if (err.response?.status !== 401 && err.response?.status !== 403) {
+                Notify.failure(err.response?.data.erro ?? 'Não foi possível carregar os dados');
+            }
         }
     }
 });
@@ -69,7 +71,8 @@ onMounted(async () => {
                                 <td>{{ venda.data ? converterData(venda.data) : '' }}</td>
                                 <td v-if="user.papel === 'admin'">{{ venda.vendedor.nome ?? '' }}</td>
                                 <td class="tabela__valor">{{ venda.valor ? converterValor(venda.valor) : '' }}</td>
-                                <td class="tabela__link" v-if="user.papel === 'admin'" @click="() => router.push(`vendas/${venda.id}`)">Detalhes da venda</td>
+                                <td class="tabela__link" v-if="user.papel === 'admin'"
+                                    @click="() => router.push(`vendas/${venda.id}`)">Detalhes da venda</td>
                             </tr>
                             <tr class="tabela__vazio" v-if="vendas.length === 0 || !vendas">
                                 <td colspan="5">Nenhuma venda encontrada</td>
