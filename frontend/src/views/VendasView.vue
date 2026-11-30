@@ -20,7 +20,6 @@ onMounted(async () => {
 
             if (status === 200) {
                 vendas.value.push(...data);
-                console.log(vendas);
             }
         }
     } catch (err) {
