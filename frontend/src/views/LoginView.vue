@@ -55,16 +55,16 @@ async function fnEntrar() {
                 <p class="login__subtitle">Entre com seu e-mail e senha para continuar</p>
             </header>
 
-            <form class="login__form" @submit="(e) => { e.preventDefault(); fnEntrar() }">
+            <form class="login__form" autocomplete="off" @submit="(e) => { e.preventDefault(); fnEntrar() }">
                 <div class="campo">
                     <label for="email">E-mail</label>
-                    <input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com"
+                    <input id="email" type="email" autocomplete="off" placeholder="seuemail@exemplo.com"
                         ref="emailRef" />
                 </div>
 
                 <div class="campo">
                     <label for="senha">Senha</label>
-                    <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••"
+                    <input id="senha" type="password" autocomplete="new-password" placeholder="••••••••"
                         ref="senhaRef" maxlength="20"/>
                 </div>
 

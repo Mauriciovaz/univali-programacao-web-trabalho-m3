@@ -5,7 +5,6 @@ import VendasView from '@/views/VendasView.vue';
 import { user } from '@/services/auth/index.js';
 import VendaIdView from '@/views/VendaIdView.vue';
 import { Notify } from 'notiflix';
-import { useRouter } from 'vue-router';
 
 
 const routes = [
@@ -39,23 +38,24 @@ const router = createRouter({
   routes
 });
 
-router.beforeEach((to, from, next) => {
-  const isAuthenticated = user && user.token;
+router.beforeEach((to) => {
+  const isAuthenticated = !!user?.token;
   const userRole = user?.papel;
 
   if (to.meta.requiresAuth && !isAuthenticated) {
-    next({ name: 'login' });
-  } else if (to.name === 'login' && isAuthenticated) {
-    next({ name: 'vendas' });
-  } else {
-    next();
+    return { name: 'login' };
+  }
+
+  if (to.name === 'login' && isAuthenticated) {
+    return { name: 'vendas' };
   }
 
   if (to.meta.roles && !to.meta.roles.includes(userRole)) {
     Notify.failure('Acesso negado');
-    useRouter().push('/');
-    return;
+    return { name: 'vendas' };
   }
+
+  return true;
 });
 
 export default router;

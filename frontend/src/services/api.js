@@ -1,8 +1,6 @@
 import axios from 'axios';
-import { useRouter } from 'vue-router';
 import { Notify } from 'notiflix/build/notiflix-notify-aio';
 import { logout } from './auth';
-const router = useRouter();
 
 const URL = 'http://localhost:3333/api/';
 
