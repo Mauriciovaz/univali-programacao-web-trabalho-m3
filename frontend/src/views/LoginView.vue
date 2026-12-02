@@ -68,7 +68,7 @@ async function fnEntrar() {
                         ref="senhaRef" maxlength="20"/>
                 </div>
 
-                <button type="submit" class="login__botao" @click="() => fnEntrar()">Entrar</button>
+                <button type="submit" class="login__botao">Entrar</button>
             </form>
         </section>
     </main>
